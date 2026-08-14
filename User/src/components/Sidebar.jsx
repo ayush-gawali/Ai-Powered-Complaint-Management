@@ -26,7 +26,8 @@ import {
     X,
     Zap,
 } from "lucide-react";
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
 /* =========================================================
    NAVIGATION
@@ -79,13 +80,30 @@ const navItems = [
     },
     {
         label: "Logout",
+        link: "logout",
         icon: LogOut,
     },
 ];
 
-function Sidebar() {
-    const [sidebarOpen, setSidebarOpen] = useState(false);
+function Sidebar({ sidebarOpen, setSidebarOpen }) {
+    const { logout, user } = useAuth();
+    const navigate = useNavigate();
     const [active, setActive] = useState("Dashboard");
+
+    const handleNavClick = (label, link) => {
+        if (label === "Logout") {
+            logout();
+        } else if (link) {
+            setActive(label);
+            setSidebarOpen(false);
+        }
+    };
+
+    const getUserInitials = (name) => {
+        if (!name) return 'U';
+        return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+    };
+
     return (
         <aside
             className={`
@@ -120,19 +138,33 @@ function Sidebar() {
 
             </div>
 
+            {/* User Info */}
+            <div className="mx-3 mb-4 rounded-xl bg-white/10 p-3">
+                <div className="flex items-center gap-3">
+                    <div className="grid h-10 w-10 place-items-center rounded-full bg-blue-500/50 text-sm font-bold">
+                        {getUserInitials(user?.name)}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                        <div className="text-sm font-semibold truncate">
+                            {user?.name || 'User'}
+                        </div>
+                        <div className="text-xs text-blue-200 truncate">
+                            {user?.email || ''}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             {/* Navigation */}
 
-            <nav className="flex-1 space-y-1 px-3 pt-5">
+            <nav className="flex-1 space-y-1 px-3 pt-2">
 
                 {navItems.map(
                     ({ label, icon: Icon, badge, link }) => (
                         <Link
                             to={link}
                             key={label}
-                            onClick={() => {
-                                setActive(label);
-                                setSidebarOpen(false);
-                            }}
+                            onClick={() => handleNavClick(label, link)}
                             className={`
                   flex w-full items-center gap-4 rounded-xl
                   px-3 py-3 text-left text-sm font-medium
@@ -174,7 +206,14 @@ function Sidebar() {
                     Report it now and make your city better.
                 </p>
 
-                <button className="mt-5 w-full rounded-lg bg-white py-3 font-semibold text-[#0756d9]">
+                <button 
+                    onClick={() => {
+                        setActive("Create Complaint");
+                        setSidebarOpen(false);
+                        navigate("/create-complaint");
+                    }}
+                    className="mt-5 w-full rounded-lg bg-white py-3 font-semibold text-[#0756d9]"
+                >
                     Report a Complaint
                 </button>
 

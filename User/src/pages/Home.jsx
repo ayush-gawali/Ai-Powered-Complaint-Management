@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 import {
   ArrowRight,
@@ -101,10 +103,29 @@ const capabilities = [
 ];
 
 export default function Home() {
+  const navigate = useNavigate();
+  const { isAuthenticated, loading } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const [complaint, setComplaint] = useState("");
   const [tracking, setTracking] = useState("");
   const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    if (!loading && isAuthenticated()) {
+      navigate("/dashboard");
+    }
+  }, [isAuthenticated, loading, navigate]);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-white to-indigo-50">
+        <div className="flex flex-col items-center gap-4">
+          <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+          <p className="text-slate-600">Loading...</p>
+        </div>
+      </div>
+    );
+  }
 
   const scrollTo = (id) => {
     document
@@ -181,15 +202,18 @@ export default function Home() {
           {/* Desktop Buttons */}
 
           <div className="hidden items-center gap-3 sm:flex">
-            <button className="rounded-md border border-primary px-5 py-2.5 text-sm font-semibold text-primary transition hover:bg-primary/5">
+            <button 
+              onClick={() => navigate("/login")}
+              className="rounded-md border border-primary px-5 py-2.5 text-sm font-semibold text-primary transition hover:bg-primary/5"
+            >
               Login
             </button>
 
-            <button
-              onClick={() => scrollTo("complaint")}
+            <button 
+              onClick={() => navigate("/register")}
               className="rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:bg-primary/90"
             >
-              Report a Complaint
+              Sign Up
             </button>
           </div>
 
@@ -224,11 +248,18 @@ export default function Home() {
               Contact
             </button>
 
-            <button
-              onClick={() => scrollTo("complaint")}
+            <button 
+              onClick={() => navigate("/login")}
+              className="rounded-md border border-primary px-4 py-2 font-semibold text-primary"
+            >
+              Login
+            </button>
+
+            <button 
+              onClick={() => navigate("/register")}
               className="rounded-md bg-primary px-4 py-2 font-semibold text-primary-foreground"
             >
-              Report a Complaint
+              Sign Up
             </button>
           </div>
         )}
@@ -270,15 +301,11 @@ export default function Home() {
               className="mt-7 flex flex-wrap gap-3"
             >
               <button
-                onClick={() =>
-                  setMessage(
-                    "Complaint form opened — tell us what needs attention."
-                  )
-                }
+                onClick={() => navigate("/register")}
                 className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 hover:bg-primary/90"
               >
                 <CircleUserRound className="size-5" />
-                Report a Complaint
+                Sign Up Free
               </button>
 
               <button

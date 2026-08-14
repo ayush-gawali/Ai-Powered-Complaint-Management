@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import {
     Bell,
     Building2,
@@ -26,8 +27,21 @@ import {
     X,
     Zap,
 } from "lucide-react";
+import { useAuth } from '../context/AuthContext';
 
-function Navbar() {
+function Navbar({ sidebarOpen, setSidebarOpen }) {
+    const { user, logout } = useAuth();
+    const navigate = useNavigate();
+
+    const handleLogout = () => {
+        logout();
+    };
+
+    const getUserInitials = (name) => {
+        if (!name) return 'U';
+        return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+    };
+
     return (
         <header className="sticky top-0 z-20 flex h-[78px] items-center gap-5 border-b border-slate-200 bg-white/95 px-5 backdrop-blur md:px-8">
 
@@ -85,16 +99,24 @@ function Navbar() {
             <div className="flex items-center gap-2 border-l border-slate-200 pl-4">
 
                 <div className="grid h-9 w-9 place-items-center rounded-full bg-[#e8f0fa] text-sm font-bold">
-                    AG
+                    {getUserInitials(user?.name)}
                 </div>
 
                 <div className="hidden text-xs sm:block">
                     <b className="block text-sm">
-                        Ayush Gawali
+                        {user?.name || 'User'}
                     </b>
 
                     <span>Citizen</span>
                 </div>
+
+                <button 
+                    onClick={handleLogout}
+                    className="ml-2 p-2 hover:bg-slate-100 rounded-full transition-colors"
+                    title="Logout"
+                >
+                    <LogOut size={18} className="text-slate-600" />
+                </button>
 
                 <ChevronDown size={15} />
 
