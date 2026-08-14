@@ -1,0 +1,140 @@
+# =========================
+# Dependencies
+# =========================
+node_modules/
+**/node_modules/
+
+# =========================
+# Environment Variables
+# =========================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Keep example environment file
+!.env.example
+
+# =========================
+# Logs
+# =========================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# =========================
+# Build / Distribution
+# =========================
+dist/
+build/
+.next/
+out/
+.vercel/
+
+# =========================
+# Cache
+# =========================
+.cache/
+.parcel-cache/
+.vite/
+.turbo/
+.eslintcache
+
+# =========================
+# Uploads / User Generated Files
+# =========================
+uploads/
+upload/
+public/uploads/
+storage/
+
+# =========================
+# AI / ML Generated Files
+# =========================
+models/
+checkpoints/
+*.pt
+*.pth
+*.onnx
+*.bin
+*.weights
+
+# =========================
+# Temporary Files
+# =========================
+tmp/
+temp/
+*.tmp
+*.temp
+
+# =========================
+# OS Files
+# =========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# IDE / Editors
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Keep VS Code extensions/recommendations if needed
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# =========================
+# Testing / Coverage
+# =========================
+coverage/
+.nyc_output/
+
+# =========================
+# Database
+# =========================
+*.sqlite
+*.sqlite3
+*.db
+
+# =========================
+# Python (if AI service uses Python)
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+ENV/
+
+# =========================
+# Jupyter Notebook
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# Credentials / Secrets
+# =========================
+*.pem
+*.key
+*.crt
+service-account*.json
+credentials*.json
+
+# =========================
+# Docker
+# =========================
+.dockerignore
+
+# =========================
+# Misc
+# =========================
+*.bak
+*.backup
+*.orig

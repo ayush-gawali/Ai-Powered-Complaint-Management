@@ -1,0 +1,40 @@
+Current architecture
+
+We now have:
+
+                     BACKEND
+                        │
+        ┌───────────────┼────────────────┐
+        │               │                │
+   Authentication   Complaints       Departments
+        │               │                │
+        │               │                │
+      User         Complaint Model    Department Model
+                        │
+                        ↓
+                  Routing Service
+                        │
+                        ↓
+                   Department
+
+
+AI-powered:
+
+                 Complaint
+                     │
+                     ↓
+              AI Processing
+                     │
+        ┌────────────┼─────────────┐
+        ↓            ↓             ↓
+   Category       Priority      Image Analysis
+        │            │             │
+        └────────────┼─────────────┘
+                     ↓
+              Duplicate Detection
+                     ↓
+              Smart Department
+                     ↓
+                AI Confidence
+                     ↓
+                 Complaint
